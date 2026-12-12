@@ -1524,7 +1524,25 @@
         background: rgba(74, 222, 128, 0.08);
       }
     </style>
-  </head>
+  <style id="edu-style">
+.edu-box{margin-top:18px;padding:16px;border:1px solid rgba(251,191,36,.35);border-radius:14px;background:rgba(251,191,36,.05);color:var(--text,#e2e8f0);font-size:.92rem;line-height:1.6}
+.edu-h{font-weight:800;font-size:1.05rem;margin-bottom:6px}.edu-tag{font-size:.7rem;background:#f59e0b;color:#111;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+.edu-sub{color:var(--text2,#cbd5e1);font-size:.86rem;margin-bottom:10px}
+.edu-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}
+.edu-row label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--text2,#cbd5e1)}
+.edu-row input[type=number],.edu-row input[type=text],.edu-row select{padding:8px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:rgba(15,23,42,.6);color:inherit;font-size:.9rem;min-width:120px}
+.edu-row .edu-chk{flex-direction:row;align-items:center;gap:6px;font-size:.84rem}
+.edu-btn{padding:9px 14px;border-radius:8px;border:0;background:#f59e0b;color:#111;font-weight:700;cursor:pointer}.edu-ghost{background:transparent;color:inherit;border:1px solid rgba(148,163,184,.5)}
+.edu-kids{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.edu-chip{background:rgba(251,191,36,.18);border:1px solid rgba(251,191,36,.5);border-radius:999px;padding:3px 6px 3px 10px;font-size:.8rem}
+.edu-chip button{border:0;background:transparent;color:inherit;cursor:pointer;margin-left:4px}.edu-muted{color:var(--text3,#94a3b8);font-size:.8rem}
+.edu-v{padding:10px 12px;border-radius:10px;margin:8px 0;font-size:.88rem}.edu-v.ok{background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.5)}.edu-v.no{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.5)}.edu-v.mid{background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.45)}
+.edu-tw{overflow-x:auto;margin:8px 0}.edu-t{border-collapse:collapse;width:100%;min-width:560px;font-size:.82rem}.edu-t th,.edu-t td{border:1px solid rgba(148,163,184,.3);padding:6px 8px;vertical-align:top;text-align:left}.edu-t th{background:rgba(148,163,184,.15)}.edu-kid{white-space:nowrap}
+.edu-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}.edu-c{border:1px solid rgba(148,163,184,.35);border-radius:10px;padding:10px;background:rgba(15,23,42,.4)}.edu-cl{font-size:.75rem;color:var(--text3,#94a3b8)}.edu-cv{font-size:1.15rem;font-weight:800;color:#fbbf24}.edu-cs{font-size:.74rem;color:var(--text2,#cbd5e1)}
+.edu-sec{font-weight:800;margin:16px 0 6px}.edu-steps .edu-s{padding:8px 10px;border-left:3px solid #f59e0b;background:rgba(148,163,184,.08);margin:6px 0;border-radius:0 8px 8px 0;font-size:.84rem}.edu-s u{color:#fbbf24}
+.edu-note{padding:10px 12px;border-radius:10px;background:rgba(148,163,184,.1);font-size:.84rem;margin:8px 0}.edu-det{margin-top:12px}.edu-det summary{cursor:pointer;font-weight:700}
+
+</style>
+</head>
   <body>
     <div class="header">
       <div class="header-badge">2027년 기준</div>
@@ -2333,15 +2351,13 @@
             </div>
             <div class="year-preset">
               <button
-                class="preset-btn"
-                onclick="applyPreset(2027, this)"
+                class="preset-btn active" onclick="applyPreset(2027, this)"
                 style="border-color: #fbbf24"
               >
                 🆕 2027년
               </button>
               <button
-                class="preset-btn active"
-                onclick="applyPreset(2026, this)"
+                class="preset-btn" onclick="applyPreset(2026, this)"
               >
                 2026년
               </button>
@@ -2390,7 +2406,7 @@
                   inputmode="numeric"
                   id="median1"
                   class="mono"
-                  value="2,564,238"
+                  value="2,736,042"
                 />
               </div>
               <div class="field">
@@ -2406,18 +2422,15 @@
             </div>
             <div class="info-box">
               <div class="info-title">
-                💡 2026년 재산 환산 구조 (기초생활보장 기준)
+                💡 2027년 재산 환산 구조 (2026.12 현재 고시 기준 · 2027 개정 고시가 없으면 동일 적용)
               </div>
               <strong>주거용 재산</strong> (본인 거주 부동산·전월세 보증금):
               한도액 이하분 월 <strong>1.04%</strong> 환산<br />
-              &nbsp;&nbsp;• 한도액: 서울 1억7,200만원 / 광역·세종·창원
-              1억4,600만원 / 그 외 1억1,200만원<br />
+              &nbsp;&nbsp;• 한도액: 서울 1억7,200만원 / 경기 1억5,100만원 / 광역·세종·창원 1억4,600만원 / 그 외 1억1,200만원<br />
               <strong>일반재산</strong> (토지·건물 등): 기본재산공제 후 월
               <strong>4.17%</strong> 환산<br />
               &nbsp;&nbsp;• <strong>기본재산공제 (2023년 이후 현행)</strong>:
-              서울 <strong>9,900만원</strong> / 경기
-              <strong>6,800만원</strong> / 광역·세종·창원
-              <strong>6,800만원</strong> / 그 외 <strong>5,300만원</strong
+              서울 <strong>9,900만원</strong> / 경기 <strong>8,000만원</strong> / 광역·세종·창원 <strong>7,700만원</strong> / 그 외 <strong>5,300만원</strong
               ><br />
               <strong>금융재산</strong>: 500만원 공제(생활준비금) 후 월
               <strong>6.26%</strong> 환산<br />
@@ -2733,10 +2746,7 @@
               </div>
             </div>
             <div class="info-box" style="font-size: 12px; margin-top: 6px">
-              <strong>4.17% 예외 적용 대상 (2026년 기준)</strong>: 배기량
-              1,600cc 미만·차령 10년 이상 또는 200만원 미만 승용차 / 소형 이하
-              승합·화물차로 10년 이상 또는 500만원 미만 / 다자녀(2인 이상) 가구
-              차량 / 생업용 등록 차량 / 압류 차량
+              <strong>4.17% 예외 적용 대상 (2027년 적용 · 현행 고시 「자동차의 재산가액 산정기준…」 별표2)</strong>: 승용차는 배기량 2,000cc 미만이면서 <b>연식 10년 이상 또는 차량가액 500만원 미만</b> / 소형 이하 승합·화물차로 연식 10년 이상 또는 500만원 미만 / 6인 이상 가구 또는 자녀 2명 이상 가구의 2,500cc 미만 7인승 이상 차량(연식 10년 이상 또는 500만원 미만) / 생업용·장애인 사용 차량 등. <span style="color:var(--text3)">※ 복지부는 제4차 기초생활보장 종합계획(2026.11.23)에서 자동차 기준을 '차량가액 중심'으로 개편(고가·사치성 차량은 별도 기준)하겠다고 밝혔으나, 시행 시기는 미확정입니다.</span>
             </div>
 
             <!-- 지역별 기준 실시간 안내 -->
@@ -2772,7 +2782,7 @@
               "
             >
               <strong style="color: #4ade80"
-                >2026년 생계급여·의료급여 부양의무자 기준 현황</strong
+                >2027년 적용 생계급여·의료급여 부양의무자 기준 현황 (2026.12 현재)</strong
               ><br /><br />
               <span
                 style="
@@ -2785,8 +2795,7 @@
                 "
                 >✅ 생계급여</span
               >
-              부양의무자 기준 <strong>완전 폐지</strong> (2021년 10월부터) —
-              부양의무자 소득·재산 무관<br />
+              부양의무자 기준 <strong>원칙적 폐지</strong> (2021.10~) — 단, 부양의무자가 <strong>연 소득 1.3억원 초과 또는 일반재산 12억원 초과</strong>면 제외 (2025.1~ 현행)<br />
               <span
                 style="
                   background: rgba(52, 211, 153, 0.1);
@@ -2841,7 +2850,7 @@
               <input type="checkbox" id="ob_highIncome" />
               <label class="check-label" for="ob_highIncome">
                 <strong
-                  >부양의무자 연 소득 1억원 초과 또는 재산 9억원 초과</strong
+                  >부양의무자 연 소득 1.3억원 초과 또는 일반재산 12억원 초과</strong
                 >
                 <span
                   >이 경우 수급 불가 요인 (의료급여만 적용, 생계는 예외적
@@ -2860,14 +2869,13 @@
             </div>
 
             <div class="info-box" style="margin-top: 16px">
-              <div class="info-title">📋 2025년 부양의무자 기준 요약</div>
+              <div class="info-title">📋 2027년 적용 부양의무자 기준 요약 (2026.12 현재)</div>
               • <strong>생계급여</strong>: 부양의무자 기준 폐지 (고소득·고재산
               부양의무자 제외)<br />
               • <strong>의료급여</strong>: 부양의무자 기준 여전히 적용
               (소득·재산 기준 확인 필요)<br />
               • <strong>주거·교육급여</strong>: 부양의무자 기준 완전 폐지<br />
-              • 부양의무자가 연 소득 1억 초과 또는 재산 9억 초과 시 의료급여
-              제외 가능
+              • 부양의무자가 연 소득 1.3억 초과 또는 일반재산 12억 초과 시 생계·의료급여 제외 가능 (2025.1~). 제4차 종합계획: 2027 하반기 중증장애인 가구 예외 기준 폐지, 75세 이상 노인 가구는 2030년까지 단계 폐지 검토
             </div>
           </div>
 
@@ -7948,8 +7956,7 @@
                 </div>
                 <div style="color: var(--text2); line-height: 1.9">
                   • 요건심사형 / 선발형(청년특례 포함) 두 갈래로 구분<br />
-                  • 구직촉진수당 <strong style="color: #fbbf24">월 60만원</strong>
-                  × 최대 6개월(총 최대 360만원) 지급<br />
+                  • 구직촉진수당 <strong style="color: #fbbf24">월 60만원</strong>(2027년 월 65만원으로 인상 예산 반영 · 시행공고 확인) × 최대 6개월 지급<br />
                   • 부양가족(18세 이하·70세 이상·중증장애인) 1인당 월 10만원
                   가산, 최대 월 100만원까지<br />
                   • 취업 성공 시 근속에 따라 최대 150만원 취업성공수당 별도
@@ -8961,6 +8968,9 @@
           <button class="step-btn" onclick="hpTab('extra')" id="hptab-extra">
             🎁 추가 지원제도
           </button>
+          <button class="step-btn" onclick="hpTab('edu')" id="hptab-edu">
+            🎒 자녀 교육·교육급여
+          </button>
         </div>
 
         <!-- ① 대상·기준 -->
@@ -9002,7 +9012,7 @@
                 <div style="color: var(--text2); line-height: 1.9">
                   만 18세 미만(취학 시 만 22세 미만) 자녀를 양육하는 모(母) 또는
                   부(父)로 이루어진 가족<br />
-                  선정기준: <strong style="color: #22d3ee">기준 중위소득 65% 이하</strong>
+                  선정기준: <strong style="color: #22d3ee">기준 중위소득 66% 이하</strong> <span style="color:var(--text3);font-size:11px">(2027년 확대 · 2026년은 65%)</span>
                 </div>
               </div>
               <div
@@ -9019,7 +9029,7 @@
                 <div style="color: var(--text2); line-height: 1.9">
                   부모의 부양을 받지 못하는 아동을 조부 또는 조모가 양육하는
                   가족<br />
-                  선정기준: <strong style="color: #fb923c">기준 중위소득 65% 이하</strong>
+                  선정기준: <strong style="color: #fb923c">기준 중위소득 66% 이하</strong> <span style="color:var(--text3);font-size:11px">(2027년 확대 · 2026년은 65%)</span>
                 </div>
               </div>
               <div
@@ -9037,7 +9047,7 @@
                   모 또는 부의 연령이 만 24세 이하인 한부모가족<br />
                   선정기준: 기준 중위소득
                   <strong style="color: #4ade80">72% 이하</strong> (아동양육비
-                  등 급여 지급 기준은 65% 이하)
+                  등 급여 지급 기준은 2027년 66% 이하 · 2026년 65%)
                 </div>
               </div>
             </div>
@@ -9051,7 +9061,7 @@
             >
               ※ 소득인정액 산정 방식(소득평가액 + 재산의 소득환산액)은 기초생활보장
               계산기와 유사한 방식으로 산정됩니다.<br />
-              ※ 선정기준은 2026년 들어 기존 <strong>중위소득 63% → 65%</strong>로
+              ※ 선정기준은 2026년 <strong>63% → 65%</strong>로 완화된 데 이어 2027년에는 <strong>66%</strong>로 확대됩니다(2027 예산 반영·성평등가족부 1월 사업안내 확인).
               완화되었습니다. 예전에 소득 기준을 근소하게 초과해 탈락했다면
               올해 다시 확인해보는 것이 좋습니다.
             </div>
@@ -9148,7 +9158,7 @@
                         color: #22d3ee;
                       "
                     >
-                      65% (한부모·조손가족)
+                      66% (한부모·조손가족, 2027)
                     </th>
                     <th
                       style="
@@ -9201,7 +9211,7 @@
                   </div>
                 </div>
                 <div style="font-weight: 800; color: #22d3ee; white-space: nowrap">
-                  약 월 21만원
+                  월 23만원 <span style="font-size:10px;color:var(--text3)">(2026.1~ · 2027 금액은 1월 사업안내 확인)</span>
                 </div>
               </div>
               <div
@@ -9222,7 +9232,7 @@
                   </div>
                 </div>
                 <div style="font-weight: 800; color: #4ade80; white-space: nowrap">
-                  약 월 35만원~
+                  약 월 37~40만원
                 </div>
               </div>
               <div
@@ -9239,11 +9249,11 @@
                 <div>
                   <div style="font-weight: 700">추가양육비</div>
                   <div style="color: var(--text3); font-size: 11px; margin-top: 2px">
-                    미혼모·부, 조손가족 등 조건 해당 시 자녀 1인당
+                    조손·35세 이상 미혼 한부모의 5세 이하 자녀 / 청년(25~34세) 한부모 자녀 — 아동양육비에 추가
                   </div>
                 </div>
                 <div style="font-weight: 800; color: #fb923c; white-space: nowrap">
-                  약 월 33만원
+                  월 10만원 추가 (총 월 33만원)
                 </div>
               </div>
               <div
@@ -9260,11 +9270,11 @@
                 <div>
                   <div style="font-weight: 700">학용품비</div>
                   <div style="color: var(--text3); font-size: 11px; margin-top: 2px">
-                    중·고등학생 자녀 1인당, 연 1회 지급
+                    초·중·고 자녀 1인당, 연 1회 (아동교육지원비) — 교육급여 수급 시 제외
                   </div>
                 </div>
                 <div style="font-weight: 800; color: #fbbf24; white-space: nowrap">
-                  연 약 9만원대
+                  연 10만원
                 </div>
               </div>
               <div
@@ -9281,11 +9291,11 @@
                 <div>
                   <div style="font-weight: 700">생활보조금</div>
                   <div style="color: var(--text3); font-size: 11px; margin-top: 2px">
-                    시설 입소 한부모가족 가구당
+                    복지시설 입소 한부모가족 (생계급여 수급 시 제외)
                   </div>
                 </div>
                 <div style="font-weight: 800; color: var(--text2); white-space: nowrap">
-                  가구당 월 5만원대
+                  월 10만원
                 </div>
               </div>
             </div>
@@ -9426,6 +9436,8 @@
         </div>
 
         <!-- ④ 추가 지원제도 -->
+        <div id="hp-edu" style="display: none"><div id="hpEduHost"></div></div>
+
         <div id="hp-extra" style="display: none">
           <div class="card" style="margin-bottom: 16px">
             <div class="card-title">
@@ -9800,8 +9812,7 @@
 
           <div class="warn-box" style="margin-top: 16px">
             <strong>⚠️ 참고사항</strong>
-            이 계산기는 2025년 신청분(2024년 귀속) 근로·자녀장려금 산정표를
-            기준으로 한 단순 추정치입니다. 실제 지급액은 국세청 홈택스·손택스
+            이 계산기는 2026년 신청분(2025년 귀속)부터 적용되는 현행 근로·자녀장려금 산정표(맞벌이 소득요건 4,400만원 미만)를 기준으로 한 단순 추정치입니다. 2027년 5월 신청분(2026년 귀속)도 동일합니다. 2026 세법개정(2026.12.2 의결)에 따른 확대(소득요건 단독 2,600·홑벌이 3,700·맞벌이 5,200만원, 최대 180·310·360만원)는 2027년 소득분(2028년 5월 신청)부터 적용됩니다. 실제 지급액은 국세청 홈택스·손택스
             모의계산 및 심사 결과에 따라 달라질 수 있습니다. 산정액이 3만원
             미만이면 지급되지 않으며, 기한 후 신청 시 5% 감액, 국세 체납액이
             있으면 최대 30% 한도에서 충당 후 지급됩니다.
@@ -9906,8 +9917,7 @@
               • <strong style="color: var(--text)">정기신청</strong>: 매년 5월
               1일 ~ 5월 31일 (전년도 소득 기준) → 8~9월 지급<br />
               • <strong style="color: var(--text)">기한후신청</strong>:
-              정기신청 종료 후 6개월 이내(11월 30일까지) 가능하나 지급액
-              5% 감액<br />
+              정기신청 종료 후 6개월 이내(2026년은 12월 1일까지) 가능하나 지급액 5% 감액<br />
               • <strong style="color: var(--text)">반기신청</strong>:
               근로소득만 있는 경우 상반기분(9월)·하반기분(3월)으로 나눠 미리
               신청 가능<br />
@@ -10131,7 +10141,7 @@
                 <option value="18">18개월</option><option value="24">24개월</option>
               </select></div>
             <div><div class="hs-lbl">시작 월</div>
-              <input class="hs-in" id="cp_start" type="month" value="2026-11" onchange="cp_calc()" /></div>
+              <input class="hs-in" id="cp_start" type="month" value="2027-01" onchange="cp_calc()" /></div>
             <div><div class="hs-lbl">근로소득 실수령 비율 (%)</div>
               <input class="hs-in" id="cp_take" type="number" inputmode="numeric" min="50" max="100" value="90" oninput="cp_calc()" /></div>
             <div><div class="hs-lbl">알바·자활 외 월 소득 (원)</div>
@@ -10293,7 +10303,7 @@
             <div><div class="hs-lbl">알바 기간 (개월)</div>
               <input class="hs-in" id="cs_months" type="number" inputmode="numeric" min="1" max="24" value="3" oninput="cs_calc()" /></div>
             <div><div class="hs-lbl">알바 시작 월</div>
-              <input class="hs-in" id="cs_start" type="month" value="2026-11" onchange="cs_calc()" /></div>
+              <input class="hs-in" id="cs_start" type="month" value="2027-01" onchange="cs_calc()" /></div>
             <div><div class="hs-lbl">알바 외 월 소득 (원, 선택)</div>
               <input class="hs-in" id="cs_other" type="number" inputmode="numeric" step="10000" value="0" oninput="cs_calc()" /></div>
             <div><div class="hs-lbl">재산의 월 소득환산액 (원, 선택)</div>
@@ -11175,7 +11185,7 @@
         return median1 * ratio;
       }
 
-      let selectedYear = 2026;
+      let selectedYear = 2027;
 
       function applyPreset(year, btn) {
         document
@@ -11416,7 +11426,7 @@
             threshold: thresholds["주거급여"],
             eligible: recognizedIncome < thresholds["주거급여"],
             benefit: housingBase,
-            info: `기준임대료 지원 (지역·가구원수별 차등, 서울 1인 기준 345,000원).`,
+            info: `기준임대료 지원 (지역·가구원수별 차등, ${selectedYear === 2027 ? "2027년 서울 1인 381,000원~6인 731,000원" : "2026년 서울 1인 369,000원~6인 699,000원"}).`,
             exclude: false,
           },
           {
@@ -11424,7 +11434,7 @@
             threshold: thresholds["교육급여"],
             eligible: recognizedIncome < thresholds["교육급여"],
             benefit: null,
-            info: "초·중·고교생 교육비 지원 (입학금, 수업료, 학용품비 등).",
+            info: `초·중·고 학생 교육활동지원비(연 1회 바우처) ${selectedYear === 2027 ? "2027년 초 513,000·중 714,000·고 945,000원" : "2026년 초 502,000·중 699,000·고 860,000원"} + 무상교육 제외 고교 입학금·수업료·교과서대. 아래 '교육급여 상세 안내'에서 자녀 나이별 금액·신청·지급 시기를 확인하세요.`,
             exclude: false,
           },
           {
@@ -11562,7 +11572,9 @@
     </div>
   `;
 
+        html += '<div id="eduHostCalc"></div>';
         document.getElementById("resultArea").innerHTML = html;
+        edu_mount("eduHostCalc", { mode: "calc", family: family, income: recognizedIncome, year: selectedYear, recipient: false });
       }
 
       function toggleDetail() {
@@ -11576,7 +11588,7 @@
 
       // 초기 실행
       COMMA_FIELDS.forEach((id) => bindCommaInput(id));
-      applyPreset(2026, document.querySelector(".preset-btn.active"));
+      applyPreset(2027, document.querySelector(".preset-btn.active"));
       updateMedianDisplay();
 
       // ──────────────────────────────────────────
@@ -13769,9 +13781,9 @@
           summary:
             "생계급여: 부양의무자 없음 / 의료급여: 부양의무자 고소득·고재산 여부 확인 필요",
           detail: `<strong>2026년 현황:</strong><br>
-    • <strong style="color:#4ade80">생계급여</strong>: 부양의무자 기준 완전 폐지 (2021.10~) — 가족 소득·재산 무관<br>
+    • <strong style="color:#4ade80">생계급여</strong>: 부양의무자 기준 원칙적 폐지 (2021.10~) — 고소득(연 1.3억 초과)·고재산(12억 초과) 부양의무자만 제외<br>
     • <strong style="color:#fbbf24">의료급여</strong>: 부양의무자 기준 존재 (단, 부양비·간주부양비는 2026년 폐지)<br>
-    &nbsp;&nbsp;→ 부양의무자가 <strong>연 소득 1억원 이상</strong> 또는 <strong>재산 9억원 이상</strong>이면 의료급여 제한 가능<br><br>
+    &nbsp;&nbsp;→ 부양의무자가 <strong>연 소득 1.3억원 초과</strong> 또는 <strong>일반재산 12억원 초과</strong>면 생계·의료급여 제한 가능 (2025.1~)<br><br>
     <strong>부양의무자 범위:</strong> 1촌 직계혈족 (부모, 자녀) 및 그 배우자<br>
     (형제·자매·삼촌·이모 등은 부양의무자 아님)<br><br>
     <strong>대처:</strong> 부양의무자가 고소득이어도 <strong>부양 거부 확인서</strong>를 제출하면 의료급여 일부 인정 가능 → 주민센터 상담 권장`,
@@ -13928,7 +13940,7 @@
           title: "의료급여 부양의무자 기준",
           color: "#a855f7",
           cause:
-            "부모·자녀 중 연소득 1억 이상 or 재산 9억 이상인 경우 의료급여 제한",
+            "부모·자녀 중 연소득 1.3억 초과 or 일반재산 12억 초과인 경우 의료급여 제한",
           solution: `• 생계급여는 부양의무자 기준 없음 — 생계만 우선 신청 가능<br>
     • 부양의무자가 부양을 거부하거나 연락 두절인 경우: 부양거부·기피 확인서 제출<br>
     • 부양의무자가 수급자인 경우 예외 인정<br>
@@ -15618,7 +15630,7 @@
           ],
           amount:
             "1인당 연 <strong>150,000원</strong> (기본) / 청소년(만 13~18세)·준고령층(만 60~64세) +10,000원 추가 → 최대 <strong>160,000원</strong>",
-          desc: `<strong>2026년 지원금 15만원으로 인상!</strong> (2025년 14만원 → 2026년 15만원)<br><br>
+          desc: `<strong>2026년 지원금 15만원</strong> (2025년 14만원 → 2026년 15만원) · 13~18세·60~64세 1만원 추가<br><span style="color:#fbbf24">📌 2027년: 1인당 기본금액·발급일정은 12.11 현재 미공지 (예산안: 대상 286만명 확대, 인구감소지역 89곳 주민 5만원 추가). 2026년 잔액은 12.31 소멸·이월 불가. 확정 공지는 문화누리카드 누리집·1544-3412에서 확인</span><br><br>
     <strong>📺 OTT 결제 가능 서비스</strong><br>
     넷플릭스 · 티빙 · 웨이브(wavve) · 디즈니플러스 · 왓챠 · 유튜브 프리미엄 · 네이버 시리즈온 · 라프텔<br>
     ※ PC 웹브라우저에서 결제 수단 등록 권장 (앱 인앱결제는 오류 발생 가능)<br><br>
@@ -15741,18 +15753,18 @@
     • 온라인 학습: 밀크T·천재교육·웅진씽크빅 등<br>
     • 체험학습·현장학습 관련 비용<br><br>
     <strong>추가 지원 (별도 신청)</strong><br>
-    • 고교 수업료·입학금 전액 지원<br>
+    • 고교 입학금·수업료·교과서대: 무상교육 제외 학교만 학교장 고지금액 지원 (일반 고교는 이미 무상)<br>
     • 학교 급식비 지원<br>
-    • 방과후학교 자유수강권 (연 60만원)<br>
-    • 인터넷통신비 (월 23,760원)<br>
-    • EBS 교재비<br><br>
+    • 방과후학교 자유수강권 (연 한도는 시·도별 상이)<br>
+    • 교육정보화 지원 (인터넷통신비·PC, 시·도별 상이)<br>
+    • 교육비 원클릭(oneclick.neis.go.kr)에서 교육급여·교육비 지원 한 번에 신청<br><br>
     ⚠️ <strong>중요: 교육급여 신청과 바우처 신청은 별개입니다!</strong><br>
     주민센터에서 교육급여 대상 확정 후 → 한국장학재단 바우처 사이트(e-voucher.kosaf.go.kr)에서 별도 신청 필요`,
           how: [
             "복지로(bokjiro.go.kr) 또는 주민센터에서 교육급여 신청",
             "대상자 확정 후 한국장학재단 바우처 신청 (e-voucher.kosaf.go.kr)",
             "본인 카드(신용·체크)에 포인트 충전 → 사용처에서 결제",
-            "바우처 사용기한: 2027년 8월 31일까지",
+            "바우처 신청·사용(2026년 사업 기준): 신청 4.1~다음 해 2.28, 사용기한 다음 해 3.31 — 2027년 사업은 4월 전후 개시 예상(2027.2월 교육부 공지 확인)",
           ],
           links: [
             {
@@ -15841,7 +15853,7 @@
     <strong>💳 결제 방식</strong><br>
     선정 후 전용 <strong>신한카드(국민행복카드 계열)</strong>를 발급받아, 전용 누리집(홈페이지)에서 강좌를 선택하고 온라인으로 결제하는 방식입니다. 현금 인출이나 다른 용도 사용은 불가합니다.<br><br>
     <strong>📅 신청 시기 구분</strong><br>
-    • <strong>전국 동시 신청(정기모집)</strong>: 매년 11월경 다음 해 지원 대상자를 집중 모집 (2026년분은 2025.11.10~11.28 접수, 12월 중 선정 발표) → 익년 1월부터 12월까지 연간 지원<br>
+    • <strong>전국 동시 신청(정기모집)</strong>: 매년 11월경 다음 해 지원 대상자를 집중 모집 (2027년분은 2026.11.9~11.27 접수 종료 — 12월 중 선정 발표, 이후 신청은 지자체 추가모집 공지 확인) → 익년 1월부터 12월까지 연간 지원<br>
     • <strong>수시/추가 모집</strong>: 정기모집 이후 예산이 남았거나 결원이 발생한 지자체(시·군·구)에 한해 연중 수시로 추가 모집 — 거주지 지자체 예산이 소진되면 마감되므로 신청 시점에 잔여 예산 확인 필요<br><br>
     <strong>⚠️ 주의사항</strong><br>
     • 성인(일반)은 원칙적으로 지원 대상에서 제외 (유·청소년·장애인 한정)<br>
@@ -17244,7 +17256,7 @@
     • 새 기준 중위소득 산정방식(가계금융복지조사 중위소득의 최근 3년 평균 증가율을 원칙으로 물가·실질GDP 증가율로 보정)은 <strong>3년간 적용 후 평가</strong>합니다.<br>
     • 주거급여 기준임대료 · 교육활동지원비도 함께 조정됩니다 (아래 별도 카드 참고).<br>
     • <strong>제4차 기초생활보장 종합계획(2026.11.23)</strong>: 생계급여 선정기준을 2028년 33% → 2029년 34% → 2030년 35%(기준 중위소득 대비)로 단계 인상하고, 주거급여는 중위소득 50%까지 단계적으로 높일 계획입니다.<br>
-    • 이 앱의 계산기는 상단 연도 선택에서 <strong>2027년</strong>을 고르면 위 확정 기준으로 계산합니다 (기본값은 현재 적용 중인 2026년).`,
+    • 이 앱의 계산기는 상단 연도 선택에서 <strong>2027년</strong>을 고르면 위 확정 기준으로 계산합니다 (기본값: 2027년 · 2026.12.31까지의 실제 신청·급여 산정은 2026년 기준).`,
           how: [
             "올해(2026년) 안의 신청·급여 산정에는 2026년 기준이 적용됩니다",
             "2027년 자격 여부는 신청일 기준 2027년 기준으로 판단 → 복지로 모의계산 / 주민센터 상담",
@@ -17681,7 +17693,7 @@
           html: `<div style="border-left:4px solid #22c55e;background:rgba(251,146,60,0.08);border-radius:6px;padding:10px 12px;margin:0 0 14px"><div style="font-size:11px;font-weight:800;color:#22c55e;margin-bottom:6px">🆕 2027 NEW · 교육급여 2027 · 선정기준 고시 · 교육활동지원비 발표</div></div>
     <strong>교육활동지원비 2027년</strong>: 초등 <strong>513,000원</strong> · 중학 <strong>714,000원</strong> · 고등 <strong>945,000원</strong> (2026년 502,000 / 699,000 / 860,000원, 평균 4.7% 인상)<br>
     교육급여 선정기준(기준 중위소득 50%): 1인 <strong>1,368,021원</strong> / 4인 <strong>3,464,943원</strong><br>
-    ※ 지급 시기·신청 방법 등 세부 일정은 교육부·한국장학재단 2027년 시행 안내를 확인하세요.`,
+    📅 <b>흐름</b>: 교육급여 신청(연중·3월 집중기간) → 결정 30일(최대 60일) → 바우처 신청(2026년 사업은 4.1 개시) → 신청 후 2~5일 내 포인트 배정 → 다음 해 3.31까지 사용. 자녀 수·나이별 금액과 시기는 <b>기초수급 계산 탭 결과 하단 ‘교육급여 상세 안내’</b> 또는 한부모 탭 ‘자녀 교육·교육급여’에서 계산됩니다.`,
         },
         medical: {
           tag: { text: "2027 부양의무자 폐지(중증장애인)", cls: "tag-yellow" },
@@ -18225,10 +18237,14 @@
       // ──────────────────────────────────────────
       // 한부모가족 탭
       // ──────────────────────────────────────────
-      const HP_TABS = ["overview", "benefits", "apply", "extra"];
+      const HP_TABS = ["overview", "benefits", "apply", "extra", "edu"];
       let hp_initialized = false;
 
       function hpTab(id) {
+        if (id === "edu" && !window.__hpEduMounted) {
+          window.__hpEduMounted = true;
+          edu_mount("hpEduHost", { mode: "hanbumo", family: 3, year: 2027 });
+        }
         HP_TABS.forEach((t) => {
           const el = document.getElementById("hp-" + t);
           const btn = document.getElementById("hptab-" + t);
@@ -19138,10 +19154,10 @@
           const m = MEDIAN_2027[n];
           const m0 = MEDIAN_2026[n];
           if (!m) return;
-          const cell = (r) => `${fmt(Math.round(m * r))}<br><small style="color:var(--text3)">(2026: ${fmt(Math.round(m0 * r))})</small>`;
+          const cell = (r, r0) => `${fmt(Math.round(m * r))}<br><small style="color:var(--text3)">(2026: ${fmt(Math.round(m0 * (r0 || r)))})</small>`;
           rows += `<tr>
             <td style="padding:10px;border-bottom:1px solid var(--border)">${n}인</td>
-            <td style="padding:10px;text-align:right;border-bottom:1px solid var(--border)">${cell(0.65)}</td>
+            <td style="padding:10px;text-align:right;border-bottom:1px solid var(--border)">${cell(0.66, 0.65)}</td>
             <td style="padding:10px;text-align:right;border-bottom:1px solid var(--border)">${cell(0.72)}</td>
           </tr>`;
         });
@@ -19150,7 +19166,7 @@
 
       // ──────────────────────────────────────────
       // 근로장려금 · 자녀장려금 계산기 탭
-      // (2025년 신청분 / 2024년 귀속 기준 — 국세청 산정표)
+      // (2026·2027년 신청분 / 2025·2026년 귀속 기준 — 국세청 산정표)
       // ──────────────────────────────────────────
       const GJ_TABS = ["calc", "guide"];
       let gj_initialized = false;
@@ -19339,6 +19355,204 @@
           <div class="detail-row"><div class="d-label">합계 (근로+자녀장려금)</div><div class="d-val total">${fmt(total)}</div></div>
         `;
       }
-    </script>
+    
+/* ═══════════ 교육급여·자녀 교육지원 상세 안내 모듈 (2027) ═══════════ */
+const EDU_SUP = {
+  2027: { e: 513000, m: 714000, h: 945000, label: "2027년" },
+  2026: { e: 502000, m: 699000, h: 860000, label: "2026년" },
+};
+const EDU_STAGES = [
+  { v: "i0", t: "만 0세 (영아)", g: "i", age: 0 }, { v: "i1", t: "만 1세", g: "i", age: 1 },
+  { v: "i2", t: "만 2세", g: "i", age: 2 }, { v: "k3", t: "만 3세 (유치원·어린이집)", g: "k", age: 3 },
+  { v: "k4", t: "만 4세 (유치원·어린이집)", g: "k", age: 4 }, { v: "k5", t: "만 5세 (유치원·어린이집)", g: "k", age: 5 },
+  { v: "e1", t: "초등 1학년 (만 7세)", g: "e", age: 7 }, { v: "e2", t: "초등 2학년 (만 8세)", g: "e", age: 8 },
+  { v: "e3", t: "초등 3학년 (만 9세)", g: "e", age: 9 }, { v: "e4", t: "초등 4학년 (만 10세)", g: "e", age: 10 },
+  { v: "e5", t: "초등 5학년 (만 11세)", g: "e", age: 11 }, { v: "e6", t: "초등 6학년 (만 12세)", g: "e", age: 12 },
+  { v: "m1", t: "중학교 1학년 (만 13세)", g: "m", age: 13 }, { v: "m2", t: "중학교 2학년 (만 14세)", g: "m", age: 14 },
+  { v: "m3", t: "중학교 3학년 (만 15세)", g: "m", age: 15 }, { v: "h1", t: "고등학교 1학년 (만 16세)", g: "h", age: 16 },
+  { v: "h2", t: "고등학교 2학년 (만 17세)", g: "h", age: 17 }, { v: "h3", t: "고등학교 3학년 (만 18세)", g: "h", age: 18 },
+  { v: "u", t: "대학생 (만 19세~)", g: "u", age: 19 },
+];
+const EDU_GNAME = { i: "영아", k: "유아", e: "초등학생", m: "중학생", h: "고등학생", u: "대학생" };
+const EDU_STATE = {};
+const eduWon = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
+const eduMan = (n) => (n % 10000 === 0 ? n / 10000 + "만원" : eduWon(n));
+
+function edu_items(st, yr) {
+  const g = st.g, sup = EDU_SUP[yr] || EDU_SUP[2027];
+  const kidAllow = st.age <= (yr === 2027 ? 9 : 8);
+  const allow = kidAllow ? [["아동수당", "월 10만원 (비수도권·인구감소지역은 가산)", "복지로·행정복지센터 신청 · 매월 25일 지급 · 신청월부터 (60일 내 신청 시 소급)"]] : [];
+  const out = [];
+  if (g === "i") {
+    out.push(st.age === 0
+      ? ["부모급여", "월 100만원 (2026년 출생 기준)", "출생 후 60일 이내 신청 시 출생월부터 · 행정복지센터/복지로/정부24 출생통합신청 · 어린이집 이용 시 보육료 바우처로 대체"]
+      : st.age === 1
+      ? ["부모급여", "월 50만원", "자동 지급 중이면 별도 신청 불필요 · 어린이집 이용 시 보육료(약 47만원) 바우처로 대체, 차액은 현금"]
+      : ["어린이집 보육료", "전액 지원(만 0~2세 무상보육)", "어린이집 입소 시 아이행복카드 · 복지로/행정복지센터 신청"]);
+    out.push(...allow);
+    if (st.age === 0) {
+      out.push(["첫만남이용권", "첫째 200만원 · 둘째 이상 300만원 (지역 가산 가능)", "출생일로부터 1년 내 사용 · 출생신고 후 신청 · 국민행복카드 포인트"]);
+      out.push(["2027.1.1 이후 출생아 신규 제도", "아동기본수당 월 20만원(절반 지역상품권) + 아이맞이지원금 1,000~2,000만원", "2027.7 시행 예정(법 개정 대기·1월 소급 정산) — 시행 공고 확인"]);
+    } else if (st.age === 2) out.push(["가정양육수당", "월 10만원 (어린이집·유치원 미이용 시)", "만 24개월부터 · 복지로/행정복지센터 신청"]);
+  } else if (g === "k") {
+    out.push(["누리과정(유아학비·보육료)", "전액 지원 — 학부모 부담 거의 없음", "유치원·어린이집 입학(원) 시 신청 · 처음학교로(유치원 입학 신청, 연 1회 11~12월) / 어린이집은 복지로"]);
+    out.push(...allow);
+    out.push(["가정양육수당", "월 10만원 (기관 미이용 시)", "복지로/행정복지센터 신청"]);
+    out.push(["교육급여 해당 없음", "초·중·고 재학생만 교육활동지원비 대상", "초1 입학 전 1~2월에 미리 신청해두면 3월부터 지원 가능"]);
+  } else if (g === "e" || g === "m" || g === "h") {
+    const key = g, nm = { e: "초등", m: "중학", h: "고교" }[g];
+    out.push(["교육활동지원비 (교육급여)", eduWon(sup[key]) + " / 연 1회 (" + sup.label + " 단가)", "교육급여 수급자 결정 후 한국장학재단 e-voucher.kosaf.go.kr에서 바우처 신청 → 신청 후 2~5일 내 포인트 배정"]);
+    if (g === "h") out.push(["입학금·수업료·교과서대", "무상교육 제외 고교만 학교장 고지금액 전액", "일반 공립·사립고는 고교 무상교육으로 이미 무상 — 교육급여로 별도 지급 없음"]);
+    if (g === "e" || g === "m") out.push([nm + " 의무교육", "입학금·수업료·교과서 무상", "학용품·현장학습비 등은 교육활동지원비로 해결"]);
+    out.push(["교육비 지원(시·도교육청)", "급식비 · 방과후학교 자유수강권 · 교육정보화(통신비·PC)", "교육비 원클릭 oneclick.neis.go.kr 또는 학교·행정복지센터 · 금액·범위는 시·도별 상이"]);
+    out.push(...allow);
+    if (g === "e") out.push(["초등 돌봄·늘봄", "저소득 가구 우선 이용·비용 지원", "학교별 안내(신학기 2~3월 신청)"]);
+    if (st.v === "h3") out.push(["수능·대입 비용", "수능 응시수수료 면제(수급자·차상위 등), 대학별 전형료 면제 가능", "원서 접수 시 수급자 증명서 제출 · 대학별 확인"]);
+  } else if (g === "u") {
+    out.push(["교육급여 해당 없음", "교육활동지원비는 초·중·고 재학생 대상", "대학생은 아래 장학금·대출 이용"]);
+    out.push(["국가장학금 Ⅰ유형 · 학자금 대출", "수급자·차상위는 '기초·차상위' 소득구간 — 가장 큰 지원 구간", "한국장학재단 kosaf.go.kr · 통상 1학기 2~3월·2학기 6~7월 신청(공고 확인)"]);
+    out.push(["주거급여 분리지급", "부모가 수급가구이고 만 30세 미만 미혼 대학생이 타 시·군에서 거주 시 별도 몫 지급", "주민등록 주소지 행정복지센터"]);
+  }
+  return out;
+}
+
+function edu_mount(hostId, o) {
+  o = o || {};
+  const st = (EDU_STATE[hostId] = EDU_STATE[hostId] || { kids: [], mode: o.mode || "standalone" });
+  st.mode = o.mode || st.mode;
+  const host = document.getElementById(hostId);
+  if (!host) return;
+  const hp = st.mode === "hanbumo";
+  const opts = EDU_STAGES.map((s) => `<option value="${s.v}">${s.t}</option>`).join("");
+  host.innerHTML = `
+  <div class="edu-box">
+    <div class="edu-h">🎒 교육급여 상세 안내 · 자녀 수·나이별 금액 / 신청·지급 시기 / 신청처 <span class="edu-tag">2027 기준</span></div>
+    <div class="edu-sub">교육급여(교육부)는 중위소득 50% 이하 가구의 초·중·고 학생에게 <b>교육활동지원비(연 1회 바우처)</b>와 무상교육 제외 고교 입학금·수업료·교과서대를 지원합니다. 생계·의료·주거급여 수급 가구의 학생은 소득이 낮아 대부분 함께 해당됩니다.</div>
+    <div class="edu-row">
+      <label>가구원 수<input type="number" id="${hostId}-fam" min="1" max="10" value="${o.family || 3}"></label>
+      <label>월 소득인정액(원)<input type="text" id="${hostId}-inc" inputmode="numeric" placeholder="모르면 비워두기" value="${o.income != null ? addComma(Math.round(o.income)) : ""}"></label>
+      <label>적용 연도<select id="${hostId}-yr"><option value="2027" ${o.year === 2026 ? "" : "selected"}>2027년 기준</option><option value="2026" ${o.year === 2026 ? "selected" : ""}>2026년 기준(현행)</option></select></label>
+    </div>
+    <div class="edu-row">
+      <label class="edu-chk"><input type="checkbox" id="${hostId}-rcp" ${o.recipient ? "checked" : ""}> 이미 기초생활수급(생계·의료·주거)·교육급여를 받는 중</label>
+      <label class="edu-chk"><input type="checkbox" id="${hostId}-hp" ${hp ? "checked" : ""}> 한부모가족 (18세 미만 자녀 양육)</label>
+      <label id="${hostId}-hptw" style="${hp ? "" : "display:none"}">한부모 유형<select id="${hostId}-hpt"><option value="gen">일반 (사별·이혼 등)</option><option value="young">청년 한부모 (25~34세)</option><option value="unm">미혼 한부모·조손 (35세 이상)</option><option value="teen">청소년 한부모 (24세 이하)</option></select></label>
+    </div>
+    <div class="edu-row">
+      <label>자녀 추가<select id="${hostId}-add">${opts}</select></label>
+      <button type="button" class="edu-btn" onclick="edu_addKid('${hostId}')">＋ 자녀 추가</button>
+      <button type="button" class="edu-btn edu-ghost" onclick="edu_clear('${hostId}')">초기화</button>
+    </div>
+    <div id="${hostId}-kids" class="edu-kids"></div>
+    <div id="${hostId}-res"></div>
+    ${edu_static()}
+  </div>`;
+  ["fam", "inc", "yr", "rcp", "hp", "hpt"].forEach((k) => {
+    const el = document.getElementById(hostId + "-" + k);
+    if (!el) return;
+    el.addEventListener(k === "inc" ? "input" : "change", () => {
+      if (k === "inc") el.value = addComma(el.value);
+      if (k === "hp") document.getElementById(hostId + "-hptw").style.display = el.checked ? "" : "none";
+      edu_update(hostId);
+    });
+  });
+  edu_update(hostId);
+}
+function edu_addKid(id) { const v = document.getElementById(id + "-add").value; if (EDU_STATE[id].kids.length < 8) EDU_STATE[id].kids.push(v); edu_update(id); }
+function edu_delKid(id, i) { EDU_STATE[id].kids.splice(i, 1); edu_update(id); }
+function edu_clear(id) { EDU_STATE[id].kids = []; edu_update(id); }
+
+function edu_update(id) {
+  const st = EDU_STATE[id], $ = (k) => document.getElementById(id + "-" + k);
+  const yr = parseInt($("yr").value), fam = Math.max(1, parseInt($("fam").value) || 1);
+  const inc = parseComma($("inc").value), rcp = $("rcp").checked, hp = $("hp").checked, hpt = $("hpt").value;
+  const sup = EDU_SUP[yr];
+  const med = getFamilyMedian(yr === 2027 ? 2736042 : 2564238, fam);
+  const t50 = med * 0.5, thp = med * (yr === 2027 ? 0.66 : 0.65);
+  const hasInc = $("inc").value.trim() !== "";
+  const elig = rcp ? true : hasInc ? inc <= t50 : null;
+  const kidsEl = $("kids");
+  kidsEl.innerHTML = st.kids.map((v, i) => { const s = EDU_STAGES.find((x) => x.v === v); return `<span class="edu-chip">${s.t}<button type="button" onclick="edu_delKid('${id}',${i})" aria-label="삭제">✕</button></span>`; }).join("") || '<span class="edu-muted">자녀를 추가하면 나이·학년별 금액이 계산됩니다 (최대 8명)</span>';
+  const kids = st.kids.map((v) => EDU_STAGES.find((x) => x.v === v));
+  let h = "";
+  // 판정
+  let verdict;
+  if (elig === true) verdict = `<div class="edu-v ok">✅ 교육급여 대상 ${rcp ? "(수급 중)" : `— 소득인정액 ${eduWon(inc)} ≤ ${fam}인 가구 중위소득 50% ${eduWon(t50)}`}</div>`;
+  else if (elig === false) verdict = `<div class="edu-v no">❌ 소득인정액 ${eduWon(inc)}이 교육급여 기준 ${eduWon(t50)}(${fam}인 가구 중위소득 50%, ${sup.label} 기준)을 넘습니다. 단, 한부모·차상위·학교장 추천 가구 등은 시·도교육청 교육비 지원(급식비·방과후·정보화)을 받을 수 있습니다.</div>`;
+  else verdict = `<div class="edu-v mid">ℹ️ 소득인정액을 입력하면 자격이 판정됩니다. ${fam}인 가구 교육급여 기준(중위소득 50%) = <b>${eduWon(t50)}</b> (${sup.label}). 아래 금액은 '대상일 경우'의 금액입니다.</div>`;
+  h += verdict;
+  if (hasInc || rcp) { /* 한부모 판정은 아래 */ }
+  // 자녀별 표
+  let supTotal = 0, allowCnt = 0;
+  if (kids.length) {
+    h += '<div class="edu-tw"><table class="edu-t"><thead><tr><th>자녀</th><th>받을 수 있는 지원</th><th>금액</th><th>신청·지급 방법</th></tr></thead><tbody>';
+    kids.forEach((k, idx) => {
+      const its = edu_items(k, yr);
+      if (["e", "m", "h"].includes(k.g)) supTotal += sup[k.g];
+      if (k.age <= (yr === 2027 ? 9 : 8)) allowCnt++;
+      its.forEach((it, j) => { h += `<tr>${j === 0 ? `<td rowspan="${its.length}" class="edu-kid"><b>자녀 ${idx + 1}</b><br>${k.t}</td>` : ""}<td>${it[0]}</td><td>${it[1]}</td><td>${it[2]}</td></tr>`; });
+    });
+    h += "</tbody></table></div>";
+    const stuCnt = kids.filter((k) => ["e", "m", "h"].includes(k.g)).length;
+    h += '<div class="edu-cards">';
+    h += `<div class="edu-c"><div class="edu-cl">교육활동지원비 합계 (연 1회)</div><div class="edu-cv">${elig === false ? "해당 없음" : eduWon(supTotal)}</div><div class="edu-cs">${stuCnt}명 재학 · ${elig === null ? "자격 확정 시" : elig ? "월 환산 약 " + eduWon(supTotal / 12) : ""}</div></div>`;
+    h += `<div class="edu-c"><div class="edu-cl">아동수당 (월)</div><div class="edu-cv">${eduWon(allowCnt * 100000)}</div><div class="edu-cs">${allowCnt}명 · ${yr === 2027 ? "만 10세 미만" : "만 9세 미만"}</div></div>`;
+    if (hp) {
+      const kidsHp = kids.filter((k) => k.g !== "u");
+      const per = hpt === "young" ? 330000 : 230000;
+      let base = kidsHp.length * per, extra = 0;
+      if (hpt === "unm") extra = kids.filter((k) => k.age <= 5).length * 100000;
+      if (hpt === "teen") { base = kidsHp.length * 370000; }
+      const hpOK = hasInc ? inc <= thp : null;
+      const stu = kids.filter((k) => ["e", "m", "h"].includes(k.g)).length;
+      const note = hpOK === false ? "소득 초과(한부모 기준 " + eduWon(thp) + ")" : hpOK === null ? "소득 확인 필요" : "대상";
+      h += `<div class="edu-c"><div class="edu-cl">한부모 아동양육비 (월)</div><div class="edu-cv">${hpOK === false ? "해당 없음" : eduWon(base + extra)}</div><div class="edu-cs">${note}${hpt === "teen" ? " · 청소년한부모 월 37~40만원(별도기준)" : ""} · 소득기준 중위 ${yr === 2027 ? "66" : "65"}% = ${eduWon(thp)}</div></div>`;
+      if (stu) h += `<div class="edu-c"><div class="edu-cl">한부모 아동교육지원비(학용품비)</div><div class="edu-cv">${elig ? "중복불가" : eduWon(stu * 100000) + " / 연"}</div><div class="edu-cs">${elig ? "교육급여 수급 시 제외 — 교육활동지원비로 대체" : "교육급여 비대상일 때만 · 초·중·고 1인당 연 10만원"}</div></div>`;
+    }
+    h += "</div>";
+  }
+  if (hp) h += `<div class="edu-note">👨‍👧 <b>한부모 지원 참고</b>: 아동양육비 월 23만원(2026.1~ 성평등가족부 기준) · 조손·35세 이상 미혼 한부모의 5세 이하 및 청년(25~34세) 한부모 자녀는 월 10만원 추가 · 소득기준 ${yr === 2027 ? "2027년 중위 66%로 확대(예산 반영·1월 사업안내 확인)" : "중위 65%"} · 신청: 주민센터·복지로 · <b>양육비 선지급</b>(비양육자 미지급 시 자녀 1인당 월 20만원, 2026.10.29부터 소득기준 폐지) 양육비이행관리원 1644-6621.</div>`;
+  $("res").innerHTML = h;
+}
+
+function edu_static() {
+  return `
+  <div class="edu-sec">📅 교육급여 신청 → 지급 흐름 (언제·어디서·얼마)</div>
+  <div class="edu-steps">
+    <div class="edu-s"><b>① 신청</b> <span>연중 가능 (신청일부터 지원) · 신학기 대비 <b>3월 집중 신청기간</b> 활용 권장 — 2026년은 3.3~3.20이었고 2027년 일정은 교육부가 2027년 2월경 발표 예정</span><br><u>어디서?</u> 읍·면·동 행정복지센터 방문 / 복지로(bokjiro.go.kr) / 교육비 원클릭(oneclick.neis.go.kr) · 준비: 신분증, 금융정보 등 제공 동의서, 임대차계약서 등</div>
+    <div class="edu-s"><b>② 조사·결정</b> <span>신청일로부터 30일 이내(소득·재산 조사가 필요하면 최대 60일) 결정 → 문자·우편 통지</span> · 결정 통지일이 입금일은 아닙니다.</div>
+    <div class="edu-s"><b>③ 바우처 신청</b> <span>결정 후 한국장학재단 교육급여 바우처 누리집(e-voucher.kosaf.go.kr)에서 만 14세 이상 학생 본인 또는 보호자·세대원이 본인확인 후 신청 — 본인 명의 신용·체크카드 / 페이코 / 기명식 선불카드 중 선택. 전년도 바우처 사용자는 자격 유지 시 <b>자동 신청</b> (2026 안내)</span> · 2026년 사업은 4.1부터 신청이 열렸고 2027년도 4월 전후 시작이 예상됩니다(미공지).</div>
+    <div class="edu-s"><b>④ 포인트 배정</b> <span>바우처 신청 후 약 2~5일 이내 카드 포인트로 <b>연 1회 일괄 배정</b>(분할 지급 아님)</span></div>
+    <div class="edu-s"><b>⑤ 사용</b> <span>배정일 ~ 다음 해 3월 31일(2026년 사업: 2027.3.31 / 2027년 사업도 같은 패턴 예상) · 잔액 소멸 · 서점·문구·학원·교재·온라인강의 등 교육활동 물품·서비스. 유흥·사행 업종, 상품권 등은 제외</span></div>
+    <div class="edu-s"><b>⑥ 매년 갱신</b> <span>기존 수급자는 교육급여를 매년 새로 신청할 필요는 없으나(자격 유지 시), 소득·재산 변동이 있으면 자격이 바뀔 수 있습니다. 신입생(초1·중1·고1)은 입학 전 1~2월에 미리 신청해 두면 개학 때 지원 시작이 빨라집니다.</span></div>
+  </div>
+  <div class="edu-sec">🗓️ 이럴 때 언제 받나? (예시)</div>
+  <div class="edu-tw"><table class="edu-t"><thead><tr><th>신청 시점</th><th>결정</th><th>바우처 신청·포인트</th></tr></thead><tbody>
+    <tr><td>2026년 12월(지금)</td><td>~2027.1~2월 중</td><td>2026년분(초 502,000·중 699,000·고 860,000원)은 바우처 신청기한 2027.2.28·사용 2027.3.31 — 연말·연초 신청분의 적용 연도(2026/2027)는 담당 공무원에게 확인</td></tr>
+    <tr><td>2027년 1~2월</td><td>30일~최대 60일</td><td>2027년분(초 513,000·중 714,000·고 945,000원) — 4월 전후 바우처 신청 개시 → 신청 후 2~5일 내 배정(예상)</td></tr>
+    <tr><td>2027년 3월 집중기간</td><td>4~5월 중</td><td>결정 직후 바우처 신청 → 며칠 내 배정</td></tr>
+    <tr><td>2027년 5월 이후</td><td>30~60일</td><td>결정되면 즉시 바우처 신청·배정 (신청 기한은 다음 해 2월 말 예상)</td></tr>
+  </tbody></table></div>
+  <div class="edu-sec">🏫 교육급여 vs 교육비 지원, 헷갈리지 않게</div>
+  <div class="edu-note"><b>교육급여</b>: 교육부·복지로/행정복지센터 신청, 중위소득 50% 이하, <b>교육활동지원비 바우처 + (무상교육 제외 고교) 입학금·수업료·교과서대</b>.<br><b>교육비 지원</b>: 시·도교육청, 교육급여 수급자와 한부모·차상위·학교장 추천 가구 등 대상, <b>급식비·방과후학교 자유수강권·교육정보화(통신비·PC)</b>. 두 가지는 교육비 원클릭에서 한 번에 신청할 수 있습니다.<br>※ 한부모 학용품비(연 10만원)는 교육급여와 중복 지급되지 않고, 긴급복지 교육지원과도 중복되지 않습니다.</div>
+  <div class="edu-sec">📞 문의처</div>
+  <div class="edu-note">복지로·보건복지상담센터 <b>129</b> · 한국장학재단 <b>1599-2000</b>(바우처·장학금) · 교육비 원클릭 oneclick.neis.go.kr · 관할 시·도교육청 · 행정복지센터<br><span class="edu-muted">※ 2027년 집중신청기간·바우처 개시일·사용기한은 2026.12.11 현재 교육부 미공지로, 2026년 사업 패턴을 근거로 한 예상입니다. 2027년 2월경 교육부 발표를 확인하세요.</span></div>
+  <details class="edu-det"><summary>👶🧒🧑 나이·학년별 한눈에 보기 (2027)</summary>
+    <div class="edu-tw"><table class="edu-t"><thead><tr><th>나이·학년</th><th>핵심 지원</th></tr></thead><tbody>
+      <tr><td>만 0세</td><td>부모급여 월 100만원 · 아동수당 10만원 · 첫만남이용권 200~300만원 (2027.1.1 이후 출생은 신규 제도: 아동기본수당 20만원 + 아이맞이지원금)</td></tr>
+      <tr><td>만 1세</td><td>부모급여 월 50만원 · 아동수당 10만원 · 보육료</td></tr>
+      <tr><td>만 2세</td><td>아동수당 10만원 · 무상보육 · 가정양육수당 10만원(미이용 시)</td></tr>
+      <tr><td>만 3~5세</td><td>누리과정 전액 · 아동수당 10만원 · 가정양육수당(미이용 시)</td></tr>
+      <tr><td>초등 1~3학년 (만 7~9세)</td><td>교육활동지원비 <b>513,000원/연</b> · 아동수당 10만원(2027 만 10세 미만) · 급식·방과후·정보화(교육비 지원)</td></tr>
+      <tr><td>초등 4~6학년</td><td>교육활동지원비 <b>513,000원/연</b> · 급식·방과후·정보화</td></tr>
+      <tr><td>중학생</td><td>교육활동지원비 <b>714,000원/연</b> · 급식·방과후·정보화</td></tr>
+      <tr><td>고등학생</td><td>교육활동지원비 <b>945,000원/연</b> · 무상교육 제외 고교는 입학금·수업료·교과서대 · 고3 수능 수수료 면제</td></tr>
+      <tr><td>대학생</td><td>국가장학금·학자금대출 · 주거급여 분리지급(30세 미만 미혼, 타 지역 거주 시)</td></tr>
+    </tbody></table></div>
+    <div class="edu-muted" style="margin-top:6px">※ 정책 방향: 제4차 기초생활보장 종합계획(2026.11.23)에서 교육활동지원비를 최저교육비 100% 수준으로 단계적 확대하겠다고 밝혔습니다.</div>
+  </details>`;
+}
+
+</script>
   </body>
 </html>
