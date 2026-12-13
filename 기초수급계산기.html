@@ -1541,14 +1541,37 @@
 .edu-sec{font-weight:800;margin:16px 0 6px}.edu-steps .edu-s{padding:8px 10px;border-left:3px solid #f59e0b;background:rgba(148,163,184,.08);margin:6px 0;border-radius:0 8px 8px 0;font-size:.84rem}.edu-s u{color:#fbbf24}
 .edu-note{padding:10px 12px;border-radius:10px;background:rgba(148,163,184,.1);font-size:.84rem;margin:8px 0}.edu-det{margin-top:12px}.edu-det summary{cursor:pointer;font-weight:700}
 
+
+.year-bar{max-width:1100px;margin:10px auto 0;padding:9px 14px;border-radius:10px;font-size:12.5px;line-height:1.6;color:var(--text2);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28)}
+.yr-p{display:inline-block;font-size:10.5px;font-weight:800;font-style:normal;color:#fbbf24;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);border-radius:4px;padding:0 6px;margin:0 2px;white-space:nowrap;vertical-align:baseline}
+.yr-note{margin:0 0 12px;padding:8px 12px;border-radius:8px;font-size:12px;line-height:1.6;color:var(--text2);background:rgba(245,158,11,.07);border:1px dashed rgba(245,158,11,.4)}
+.sum-bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:12px;padding:10px 14px;border-radius:12px;font-size:12.5px;color:var(--text2);background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.25)}
+.sum-bar b{color:var(--text)}.sum-bar small{flex-basis:100%;color:var(--text3);font-size:11px}
+.cond-details>summary{cursor:pointer;font-weight:700;list-style:none;font-size:14px}.cond-details>summary::-webkit-details-marker{display:none}
+.cond-details>summary::after{content:"▾";float:right;color:var(--text3)}.cond-details[open]>summary::after{content:"▴"}
+.cond-details[open]>summary{margin-bottom:12px}
+.cond-count{font-size:11px;font-weight:700;color:#fbbf24;background:rgba(245,158,11,.14);border-radius:10px;padding:1px 8px;margin-left:6px}
+.cond-hint{font-weight:400;font-size:11.5px;color:var(--text3)}
+.new-note{margin:-8px 0 12px;font-size:11.5px;color:var(--text3);line-height:1.6}
+.list-count{font-size:11.5px;color:var(--text3);margin:0 0 8px}
+.more-btn{display:block;width:100%;padding:11px;border-radius:10px;border:1px dashed var(--border);background:transparent;color:var(--text2);font-weight:700;cursor:pointer;margin:4px 0 16px}
+.more-btn:hover{border-color:var(--accent2);color:var(--text)}
+/* 카드 배지 단일화: 기존 가상요소 배지 제거 */
+.svc-card.new2026 .svc-header::after,.svc-card.new2027 .svc-header::after{content:none!important;display:none}
+.svc-new{display:inline-block;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#f97316,#f43f5e);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;letter-spacing:.4px}
+.svc-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.svc-tags{max-width:42%;justify-content:flex-end;flex-wrap:wrap}
+.svc-tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+@media(max-width:640px){.svc-tags{max-width:none}.svc-header{flex-wrap:wrap}}
 </style>
 </head>
   <body>
     <div class="header">
-      <div class="header-badge">2027년 기준</div>
+      <div class="header-badge">2027년 기준 · 2027.1.1 적용</div>
       <h1>기초생활보장 종합 안내</h1>
       <p style="color: #fb7185; font-weight: 600">만든이: 핏빛초콜릿</p>
     </div>
+    <div class="year-bar">📅 <b>모든 금액·기준은 2027년 기준</b>입니다. 괄호 안 2026은 비교용이에요. <span class="yr-p">⏳ 2026 값</span> 표시는 <b>2027년 고시가 아직 나오지 않아 2026년 값을 임시로 쓴 항목</b>입니다 (2026.12.11 현재).</div>
 
     <!-- 통합 검색 -->
     <div id="globalSearchWrap">
@@ -1645,7 +1668,7 @@
     </div>
 
     <!-- ─── 긴급복지지원 탭 ─── -->
-    <div id="main-emergency" style="display: none">
+    <div id="main-emergency" style="display: none"><div class="yr-note"><span class="yr-p">⏳ 2026 값</span> 긴급복지 지원금액·재산 기준은 2026.1.1 고시 값입니다. 2027년 고시가 나오면 바뀝니다. (소득기준 중위 75%는 2027년 중위소득 기준)</div>
       <div class="container">
         <!-- 상단 인트로 -->
         <div
@@ -2154,7 +2177,7 @@
           "
         >
           <div class="card-title">
-            <span class="icon">🔄</span> 긴급복지지원 재지원 기간 (2026년 사업안내 기준)
+            <span class="icon">🔄</span> 긴급복지지원 재지원 기간 <span class="yr-p">⏳ 2026 사업안내 기준</span>
           </div>
           <div style="display: grid; gap: 10px; font-size: 12px">
             <div
@@ -2907,144 +2930,20 @@
     <!-- 혜택 안내 영역 -->
     <div id="main-benefits" style="display: none">
       <div class="container">
-        <!-- 총 혜택 요약 인포박스 -->
-        <div
-          style="
-            background: linear-gradient(
-              135deg,
-              rgba(6, 182, 212, 0.08),
-              rgba(168, 85, 247, 0.08)
-            );
-            border: 1px solid rgba(6, 182, 212, 0.25);
-            border-radius: 14px;
-            padding: 18px 20px;
-            margin-bottom: 20px;
-          "
-        >
-          <div
-            style="
-              font-size: 13px;
-              color: var(--text2);
-              margin-bottom: 10px;
-              font-weight: 500;
-            "
-          >
-            💰 기초생활수급자 연간 주요 혜택 합산 (1인 가구 기준)
-          </div>
-          <div
-            style="
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-              gap: 10px;
-            "
-          >
-            <div
-              style="
-                background: rgba(52, 211, 153, 0.08);
-                border: 1px solid rgba(52, 211, 153, 0.2);
-                border-radius: 10px;
-                padding: 10px 12px;
-              "
-            >
-              <div style="font-size: 11px; color: #4ade80; margin-bottom: 4px">
-                🎭 문화누리카드
-              </div>
-              <div style="font-weight: 700; color: var(--text)">연 15만원</div>
-              <div style="font-size: 11px; color: var(--text3)">
-                OTT·영화·여행 등
-              </div>
-            </div>
-            <div
-              style="
-                background: rgba(245, 158, 11, 0.08);
-                border: 1px solid rgba(245, 158, 11, 0.2);
-                border-radius: 10px;
-                padding: 10px 12px;
-              "
-            >
-              <div style="font-size: 11px; color: #fbbf24; margin-bottom: 4px">
-                ⚡ 에너지바우처
-              </div>
-              <div style="font-weight: 700; color: var(--text)">
-                연 최대 73만원
-              </div>
-              <div style="font-size: 11px; color: var(--text3)">
-                냉·난방비 지원
-              </div>
-            </div>
-            <div
-              style="
-                background: rgba(6, 182, 212, 0.08);
-                border: 1px solid rgba(6, 182, 212, 0.2);
-                border-radius: 10px;
-                padding: 10px 12px;
-              "
-            >
-              <div style="font-size: 11px; color: #22d3ee; margin-bottom: 4px">
-                📱 통신비 감면
-              </div>
-              <div style="font-weight: 700; color: var(--text)">
-                연 최대 40만원
-              </div>
-              <div style="font-size: 11px; color: var(--text3)">
-                생계·의료급여 기준
-              </div>
-            </div>
-            <div
-              style="
-                background: rgba(244, 63, 94, 0.08);
-                border: 1px solid rgba(244, 63, 94, 0.2);
-                border-radius: 10px;
-                padding: 10px 12px;
-              "
-            >
-              <div style="font-size: 11px; color: #fb7185; margin-bottom: 4px">
-                💡 전기·가스·TV
-              </div>
-              <div style="font-weight: 700; color: var(--text)">
-                연 최대 43만원
-              </div>
-              <div style="font-size: 11px; color: var(--text3)">
-                전기+가스+수신료
-              </div>
-            </div>
-            <div
-              style="
-                background: rgba(168, 85, 247, 0.08);
-                border: 1px solid rgba(168, 85, 247, 0.2);
-                border-radius: 10px;
-                padding: 10px 12px;
-              "
-            >
-              <div style="font-size: 11px; color: #c084fc; margin-bottom: 4px">
-                🏷️ 가전환급(신설)
-              </div>
-              <div style="font-weight: 700; color: var(--text)">
-                최대 30만원
-              </div>
-              <div style="font-size: 11px; color: var(--text3)">
-                1등급 가전 30% 환급
-              </div>
-            </div>
-          </div>
-          <div
-            style="
-              margin-top: 12px;
-              font-size: 12px;
-              color: var(--text3);
-              line-height: 1.6;
-            "
-          >
-            ⚠️ 위 금액은 최대치 기준이며, 가구 상황·거주지역·신청 여부에 따라
-            달라집니다. 아래 각 항목을 클릭해 자세한 신청 방법을 확인하세요.
-          </div>
+        <!-- 총 혜택 요약 (압축) -->
+        <div class="sum-bar">
+          <b>💰 수급자 연간 주요 혜택 (1인·최대치)</b>
+          <span>🎭 문화누리 15만 <i class="yr-p">⏳ 2026 값</i></span>
+          <span>⚡ 에너지바우처 최대 73만</span>
+          <span>📱 통신비 최대 40만</span>
+          <span>💡 전기·가스·TV 최대 43만</span>
+          <span>🏷️ 가전환급 최대 30만 <i class="yr-p">⏳ 2026 한시</i></span>
+          <small>가구·지역·신청 여부에 따라 달라지며, 아래 카드를 열면 신청 방법이 나옵니다.</small>
         </div>
 
         <!-- 내 조건 선택 -->
         <div class="card" id="myCondCard" style="margin-bottom: 14px">
-          <div class="card-title">
-            <span class="icon">🙋</span> 내 조건 선택하기
-          </div>
+          <details class="cond-details" id="condDetails"><summary>🙋 내 조건 선택하기 <span id="condCount" class="cond-count">선택 안 함</span><span class="cond-hint"> — 고르면 각 카드에 해당 여부가 표시돼요 (선택 사항)</span></summary>
           <div style="font-size: 12px; color: var(--text3); margin-bottom: 12px">
             해당하는 항목을 선택하면 아래 각 서비스 카드에
             <strong style="color: var(--text2)">해당 여부가 바로 표시</strong>됩니다. 읽지
@@ -3109,61 +3008,18 @@
             <span class="elig-badge no">⬜ 해당 안 될 가능성</span>
             — 실제 지원 여부는 소득·재산 등 세부 기준에 따라 달라질 수 있어 참고용입니다.
           </div>
-        </div>
+        </details></div>
 
         <!-- 카테고리 필터 -->
         <div class="benefit-filter" id="benefitFilter">
-          <button class="bcat-btn active" onclick="filterBenefit('all', this)">
-            전체
-          </button>
-          <button class="bcat-btn" onclick="filterBenefit('new2027', this)">
-            🆕 2027 NEW
-          </button>
-          <button class="bcat-btn" onclick="filterBenefit('voucher', this)">
-            🎫 바우처·카드
-          </button>
-          <button class="bcat-btn" onclick="filterBenefit('telecom', this)">
-            📱 통신·문화
-          </button>
-          <button class="bcat-btn" onclick="filterBenefit('housing', this)">
-            🏠 주거·에너지
-          </button>
-          <button class="bcat-btn" onclick="filterBenefit('discount', this)">
-            💸 생활요금 감면
-          </button>
-          <button class="bcat-btn" onclick="filterBenefit('health', this)">
-            💊 의료·건강
-          </button>
-          <button class="bcat-btn" onclick="filterBenefit('edu', this)">
-            📚 교육·아동
-          </button>
-          <button class="bcat-btn" onclick="filterBenefit('job', this)">
-            💼 취업·자립·저축
-          </button>
-          <button class="bcat-btn" onclick="filterBenefit('cash', this)">
-            🛡️ 안심통장(압류방지)
-          </button>
-          <button class="bcat-btn" onclick="filterBenefit('food', this)">
-            🍱 식품·긴급
-          </button>
+          <button class="bcat-btn active" onclick="filterBenefit('all', this)">전체</button>
+          <button class="bcat-btn" onclick="filterBenefit('new2027', this)">🆕 2027 변경</button>
+          <button class="bcat-btn" onclick="filterBenefit('g_money', this)">🎫 바우처·카드·통신</button>
+          <button class="bcat-btn" onclick="filterBenefit('g_life', this)">🏠 주거·생활요금</button>
+          <button class="bcat-btn" onclick="filterBenefit('g_care', this)">💊 의료·교육·아동</button>
+          <button class="bcat-btn" onclick="filterBenefit('g_job', this)">💼 자립·저축·긴급</button>
         </div>
-
-        <div
-          style="
-            margin: 0 0 12px;
-            padding: 10px 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(251, 146, 60, 0.4);
-            background: rgba(251, 146, 60, 0.08);
-            font-size: 12px;
-            line-height: 1.7;
-            color: var(--text2);
-          "
-        >
-          <strong style="color: #f97316">🆕 2027 NEW</strong> 표시 카드는 2027년부터 달라지는 내용입니다
-          (2026.12.3 기준 · 2027년도 예산 국회 통과(12.2) 반영). 카드 상단에
-          <b>확정(고시·예산 확정)</b> / <b>법 개정 대기·검토</b> 상태가 구분 표기되어 있습니다.
-        </div>
+        <div class="new-note">🆕 <b>2027 변경</b> = 2027년부터 달라지는 내용 (2026.12.3 기준 · 예산 12.2 국회 통과 반영). 카드 안에 <b>확정</b> / <b>법 개정 대기</b> 상태가 표시됩니다.</div>
         <div id="benefitCards"></div>
       </div>
     </div>
@@ -3245,7 +3101,7 @@
                 font-weight: 400;
                 margin-left: 6px;
               "
-              >(2026년 기준 참여수당)</span
+              >(참여수당 · ⏳ 2026 값, 2027 미공지)</span
             >
           </div>
 
@@ -3429,7 +3285,7 @@
     <!-- /main-income -->
 
     <!-- 임대주택 안내 -->
-    <div id="main-rental" style="display: none">
+    <div id="main-rental" style="display: none"><div class="yr-note"><span class="yr-p">⏳ 2026 값</span> 임대주택 모집공고·소득·자산 기준·임대료 예시는 2026년 공고 기준입니다. 2027년 공고에서 바뀔 수 있어요. (주거급여 기준임대료는 2027년 확정 기준)</div>
       <!-- 소분류 탭 -->
       <div
         style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px"
@@ -3936,7 +3792,7 @@
           <div
             style="font-size: 11px; color: var(--text3); margin-bottom: 14px"
           >
-            2026년 기준 · 실제 보증금·임대료는 단지·면적별 상이 → 마이홈
+            ⏳ 2026년 공고 기준 · 실제 보증금·임대료는 단지·면적별 상이 → 마이홈
             포털(myhome.go.kr) 또는 LH청약센터(apply.lh.or.kr) 확인
           </div>
           <div style="display: grid; gap: 12px">
@@ -4282,7 +4138,7 @@
                 <strong>청약통장:</strong> 납입횟수 6회 이상 필요 (1순위
                 기준)<br />
                 <strong>재산 기준:</strong> 총자산 3.25억 이하, 자동차 3,683만원
-                이하 (2026년 기준)
+                이하 (⏳ 2026년 고시 값)
               </div>
             </div>
             <div
@@ -4428,7 +4284,7 @@
               "
             >
               <div style="font-weight: 700; color: #fb923c; margin-bottom: 8px">
-                ✅ 자격 및 지원 한도 (2026년)
+                ✅ 자격 및 지원 한도 (⏳ 2026년 고시 값 · 2027 미공지)
               </div>
               <div style="color: var(--text2); line-height: 1.9">
                 <strong>대상:</strong> 기초수급자·차상위·한부모·청년·신혼부부
@@ -8548,7 +8404,7 @@
         <div id="gw-criteria" style="display: none">
           <div class="card" style="margin-bottom: 16px">
             <div class="card-title">
-              <span class="icon">💰</span> 2027년 가구원별 소득 기준 (월액) · 괄호는 2026년
+              <span class="icon">💰</span> 가구원별 소득 기준 (월액) · 2027년 기준, 괄호는 2026년
             </div>
             <div
               style="font-size: 12px; color: var(--text2); margin-bottom: 14px"
@@ -8631,7 +8487,7 @@
                 line-height: 1.7;
               "
             >
-              ※ 위 금액은 2027년 고시 기준 중위소득(2027.1.1 적용, 괄호는 2026년)으로 자동 계산한 값이며,
+              ※ 위 금액은 2027년 기준 중위소득으로 자동 계산한(괄호는 비교용 2026년) 값이며,
               실제 심사 기준·비율은 매년 예산 및 지침에 따라 변경될 수
               있습니다. 정확한 자격은 고용24(work24.go.kr) 자가진단 또는
               고용센터 상담으로 확인하세요.
@@ -9133,7 +8989,7 @@
         <div id="hp-benefits" style="display: none">
           <div class="card" style="margin-bottom: 16px">
             <div class="card-title">
-              <span class="icon">💰</span> 2027년 가구원별 소득 기준 (월액) · 괄호는 2026년
+              <span class="icon">💰</span> 가구원별 소득 기준 (월액) · 2027년 기준, 괄호는 2026년
             </div>
             <div style="overflow-x: auto">
               <table
@@ -9183,7 +9039,7 @@
                 line-height: 1.7;
               "
             >
-              ※ 위 금액은 2027년 고시 기준 중위소득(2027.1.1 적용, 괄호는 2026년)으로 자동 계산한
+              ※ 위 금액은 2027년 기준 중위소득으로 자동 계산한(괄호는 비교용 2026년)
               참고값입니다. 실제 대상자 수는 자녀 포함 가구원 수를 기준으로
               산정됩니다.
             </div>
@@ -10111,7 +9967,7 @@
             <strong>먼저 알아둘 확인된 사실</strong><br />
             • <strong>근로능력이 있는 18~64세 생계급여 수급자는 ‘조건부수급자’</strong>로, 자활사업 참여를 조건으로 생계급여를 받습니다. 정당한 사유 없이 참여하지 않으면 생계급여가 중단될 수 있습니다. 근로능력이 없거나 조건부과 제외·유예 사유가 있으면 ‘일 안 하는 수급’이 가능합니다.<br />
             • 자활근로 소득도 <strong>소득</strong>이라 소득인정액에 반영됩니다(30% 공제 등 → 생계급여 감액). 일반 알바와 <strong>공제율은 같고</strong>, 차이는 ‘소득이 일정하고 수급이 이어진다(재신청 없음)’는 점입니다.<br />
-            • 2026년 자활근로는 <strong>시장진입형 일 66,080원 · 사회서비스형 57,840원 · 근로유지형(5시간) 33,940원</strong>이며, 최저임금(2026년 10,320원)으로 환산하면 같은 시간 일하는 일반 알바보다 <strong>월 수입이 적습니다.</strong>
+            • 자활근로 단가 <span class="yr-p">⏳ 2026 값</span>(2027 미공지)는 <strong>시장진입형 일 66,080원 · 사회서비스형 57,840원 · 근로유지형(5시간) 33,940원</strong>이며, 최저임금(2027년 10,700원)으로 환산하면 같은 시간 일하는 일반 알바보다 <strong>월 수입이 적습니다.</strong>
           </div>
         </div>
 
@@ -10168,8 +10024,8 @@
           </div>
           <div class="rm-chips" style="margin-top:8px">
             <button class="rm-chip" onclick="cp_preset(2000000,40)">월 200만원</button>
-            <button class="rm-chip" onclick="cp_preset(2156880,40)">최저임금 주 40시간 (2026: 2,156,880원)</button>
-            <button class="rm-chip" onclick="cp_preset(1617660,30)">최저임금 주 30시간 (약 161만원)</button>
+            <button class="rm-chip" onclick="cp_preset(2236300,40)">최저임금 주 40시간 (2027: 2,236,300원)</button>
+            <button class="rm-chip" onclick="cp_preset(1677225,30)">최저임금 주 30시간 (2027: 약 168만원)</button>
             <button class="rm-chip" onclick="cp_preset(1078440,20)">최저임금 주 20시간 (약 108만원)</button>
           </div>
           <div class="hs-grid" style="margin-top:10px">
@@ -10252,7 +10108,7 @@
             월 수입과 알바 기간을 넣으면 <strong style="color:var(--text)">① 언제 급여가 끊기는지(탈락) ② 알바가 끝난 뒤 재신청하면 어떤 공백·대기 기간이 생기는지 ③ 반복할 때 실제로 얼마가 남는지</strong>를 월별로 보여주고, 그에 맞는 대응 순서를 알려줍니다.
           </div>
           <div class="rm-box rm-info" style="margin-top:12px;font-size:12px">
-            <strong>계산 규칙(보건복지부 2026년 사업안내 기준)</strong><br />
+            <strong>계산 규칙(보건복지부 사업안내 기준 · <span class="yr-p">⏳ 2026년판, 2027 미발간</span>)</strong><br />
             • 소득인정액 = 소득평가액 + 재산의 소득환산액, 소득평가액 = 실제소득 − 근로소득공제(+기타)<br />
             • 근로소득공제: 생계·주거·교육급여는 일반 <strong>30%</strong>, 34세 이하·대학생 <strong>60만원 공제 후 30%</strong>, 65세 이상·장애인 등 <strong>20만원 공제 후 30%</strong> (의료급여는 일반 30% 공제가 적용되지 않는 것으로 안내됨)<br />
             • 선정기준: 기준 중위소득의 <strong>생계 32% · 의료 40% · 주거 48% · 교육 50%</strong>, 생계급여액 = 선정기준 − 소득인정액<br />
@@ -10620,7 +10476,7 @@
           </div>
           <div style="font-size: 12px; color: var(--text2); line-height: 1.9; margin-bottom: 12px">
             버는 돈을 <strong style="color: var(--text)">100% 그대로</strong> 소득으로
-            잡지 않고, 일정 부분을 공제한 뒤 계산합니다. (2026년 기준)
+            잡지 않고, 일정 부분을 공제한 뒤 계산합니다. (현행 · ⏳ 2026년판 사업안내)
           </div>
           <div style="display: grid; gap: 10px; font-size: 12px">
             <div style="background: var(--surface2); border-radius: 10px; padding: 14px; border-left: 4px solid #22d3ee">
@@ -10632,7 +10488,7 @@
             </div>
             <div style="background: var(--surface2); border-radius: 10px; padding: 14px; border-left: 4px solid #4ade80">
               <div style="font-weight: 700; color: #4ade80; margin-bottom: 6px">
-                청년 특례 (만 19~34세) — 2026년 확대 반영
+                청년 특례 (만 19~34세) — 현행(2026년 확대분 포함)
               </div>
               <div style="color: var(--text2); line-height: 1.8">
                 <strong style="color: #fbbf24">60만원을 먼저 공제</strong>하고, 남은 금액의
@@ -11311,7 +11167,7 @@
         if (selectedDeduction === "youth") {
           const afterDeduct = Math.max(0, income - 600000);
           laborRecognized = afterDeduct * 0.7;
-          laborDeductionDesc = `청년공제(2026): 60만원 공제 후 70% 인정 (19~34세 적용)`;
+          laborDeductionDesc = `청년공제: 60만원 공제 후 70% 인정 (19~34세 적용)`;
         } else if (
           selectedDeduction === "elder" ||
           selectedDeduction === "disabled"
@@ -11488,7 +11344,7 @@
         <div class="detail-row" style="background:rgba(52, 211, 153,0.05);border-left:3px solid #34d399">
           <span class="d-label" style="color:#4ade80;font-size:12px;line-height:1.7">
             ✅ 주거용재산 ${fmt(residenceTotal)} ≤ ${getRegionLabel(region)} 기본재산공제 ${fmt(basicDed)}<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;→ <strong>환산소득 0원</strong>이 2026년 기초생활보장법 기준상 정확한 계산입니다.<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;→ <strong>환산소득 0원</strong>이 현행 기초생활보장법 기준상 정확한 계산입니다.<br>
             &nbsp;&nbsp;&nbsp;&nbsp;(전세보증금 환산율은 1.04%/월. 인터넷에 보이는 4.17%는 일반재산 환산율로 전세에는 해당 없음)<br>
             &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#94a3b8">🗺️ 지역별 비교: 서울 공제 9,900만원 / 경기·광역 6,800만원 / 그 외 5,300만원</span>
           </span>
@@ -13780,9 +13636,9 @@
           urgent: false,
           summary:
             "생계급여: 부양의무자 없음 / 의료급여: 부양의무자 고소득·고재산 여부 확인 필요",
-          detail: `<strong>2026년 현황:</strong><br>
+          detail: `<strong>2027년 적용 현황 (2026.12 기준):</strong><br>
     • <strong style="color:#4ade80">생계급여</strong>: 부양의무자 기준 원칙적 폐지 (2021.10~) — 고소득(연 1.3억 초과)·고재산(12억 초과) 부양의무자만 제외<br>
-    • <strong style="color:#fbbf24">의료급여</strong>: 부양의무자 기준 존재 (단, 부양비·간주부양비는 2026년 폐지)<br>
+    • <strong style="color:#fbbf24">의료급여</strong>: 부양의무자 기준 존재 (단, 부양비·간주부양비는 2026년 폐지 완료)<br>
     &nbsp;&nbsp;→ 부양의무자가 <strong>연 소득 1.3억원 초과</strong> 또는 <strong>일반재산 12억원 초과</strong>면 생계·의료급여 제한 가능 (2025.1~)<br><br>
     <strong>부양의무자 범위:</strong> 1촌 직계혈족 (부모, 자녀) 및 그 배우자<br>
     (형제·자매·삼촌·이모 등은 부양의무자 아님)<br><br>
@@ -14298,7 +14154,7 @@
           name: "교육지원",
           color: "#a78bfa",
           limit: "분기별 지급",
-          note: "분기당 초등 127,900원 / 중학교 180,000원 / 고등학교 214,000원 + 수업료·입학금 (2026년 기준)",
+          note: "분기당 초등 127,900원 / 중학교 180,000원 / 고등학교 214,000원 + 수업료·입학금 (⏳ 2026 값, 2027 미공지)",
           extra: "방과후 학교 자유수강권 등 연계 가능",
           caution:
             "학비 지원 성격 · 지원 횟수 2회(분기 단위) · 세부 항목은 담당자 확인",
@@ -14353,7 +14209,7 @@
           note: "위기가구 구성원이 사회복지시설에 입소하여 서비스를 이용할 수 있도록 지원",
           extra: "노인복지시설·장애인시설·아동복지시설 등 연계",
           caution:
-            "시설 이용료를 시·군·구가 직접 시설에 지급 · 월 상한: 1인 552,000원 ~ 5인 1,770,800원 (2026년)",
+            "시설 이용료를 시·군·구가 직접 시설에 지급 · 월 상한: 1인 552,000원 ~ 5인 1,770,800원 (⏳ 2026 값, 2027 미공지)",
         },
       ];
 
@@ -14633,13 +14489,14 @@
         intern: { daily: 62080, hours: 8, label: "인턴·도우미형" },
       };
 
-      // 2026년 가구원별 생계급여 기준액
+      // 2027년 가구원별 생계급여 기준액 (중위소득 32%)
+      const BENEFIT_2027 = { 1: 875533, 2: 1433806, 3: 1829789, 4: 2217563, 5: 2580166, 6: 2921344 };
       const BENEFIT_2026 = {
         1: 820556,
         2: 1343774,
         3: 1714892,
         4: 2078316,
-        5: 2418950,
+                5: 2418150,
         6: 2737905,
       };
 
@@ -14668,14 +14525,14 @@
           6,
         );
         const type = document.getElementById("ic_type").value;
-        const base = BENEFIT_2026[family] || BENEFIT_2026[6];
+        const base = BENEFIT_2027[family] || BENEFIT_2027[6];
 
         let guideHtml = "";
         let suggestedBenefit = 0;
 
         if (type === "life") {
           suggestedBenefit = base;
-          guideHtml = `<div class="info-title">📋 ${family}인 생계급여 기준액 (2026년)</div>
+          guideHtml = `<div class="info-title">📋 ${family}인 생계급여 기준액 (2027년)</div>
       선정기준액(최대 수령액): <strong style="font-family:'IBM Plex Mono',monospace;color:var(--green)">${base.toLocaleString()}원</strong><br>
       실제 수령액 = 선정기준액 − 소득인정액 (아래 입력란에 실제 수령액 입력)`;
         } else if (type === "medical") {
@@ -14684,9 +14541,9 @@
       생계급여 현금 지급은 없으나 의료비 본인부담 최소화 혜택이 있습니다.<br>
       주거급여·교육급여를 추가로 받는 경우 해당 금액을 입력하세요.`;
         } else if (type === "housing") {
-          suggestedBenefit = 345000;
+          suggestedBenefit = 381000;
           guideHtml = `<div class="info-title">📋 주거급여 수급자</div>
-      서울 1인 기준: 최대 345,000원 / 실제 지급액은 지역·가구원 수에 따라 다름<br>
+      서울 1인 기준: 최대 381,000원(2027 기준임대료) / 실제 지급액은 지역·가구원 수에 따라 다름<br>
       실제 받는 주거급여액을 아래 입력란에 입력하세요.`;
         } else {
           suggestedBenefit = 0;
@@ -14757,7 +14614,7 @@
         const otherPay = parseComma(
           document.getElementById("ic_other_pay").value,
         );
-        const benefitMax = BENEFIT_2026[family] || BENEFIT_2026[6];
+        const benefitMax = BENEFIT_2027[family] || BENEFIT_2027[6];
 
         // 근로소득 공제 (알바 + 자활은 별도 특례 — 여기선 알바만 공제 적용)
         let albaRecognized = 0;
@@ -15618,9 +15475,9 @@
           icon: "🎭",
           iconBg: "rgba(168,85,247,0.18)",
           name: "문화누리카드",
-          sub: "2026년 1인당 연 15만원 · OTT·영화·여행·스포츠 사용 가능",
+          sub: "연 15만원(⏳ 2026 값, 2027 금액 미공지) · OTT·영화·여행·스포츠 사용 가능",
           tags: [
-            { text: "2026 연 15만원", cls: "tag-purple" },
+            { text: "⏳ 2027 금액 미공지", cls: "tag-purple" },
             { text: "OTT 가능", cls: "tag-green" },
             { text: "카드 지급", cls: "tag-blue" },
           ],
@@ -15730,7 +15587,7 @@
         {
           id: "edu_voucher",
           elig: { need: ["ea"] },
-          cat: "voucher",
+          cat: "edu",
           icon: "📚",
           iconBg: "rgba(6, 182, 212,0.18)",
           name: "교육급여 바우처",
@@ -15791,9 +15648,9 @@
           icon: "🏷️",
           iconBg: "rgba(52, 211, 153,0.18)",
           name: "고효율 가전제품 구매 환급",
-          sub: "2026 신설 · 기초수급자 구매가의 30% 환급, 최대 30만원",
+          sub: "2026년 한시 사업 · 기초수급자 구매가의 30% 환급, 최대 30만원",
           tags: [
-            { text: "2026 신설", cls: "tag-green" },
+            { text: "⏳ 2026년 한시", cls: "tag-green" },
             { text: "최대 30만원", cls: "tag-yellow" },
             { text: "선착순", cls: "tag-rose" },
           ],
@@ -15888,7 +15745,7 @@
           icon: "🥦",
           iconBg: "rgba(52, 211, 153,0.18)",
           name: "농식품바우처 (먹거리 지원)",
-          sub: "2026년 생계급여 수급 가구 · 임산부·영유아·아동·청년 포함 가구 · 월 최대 10만원",
+          sub: "⏳ 2026년 사업(2027 미공지) · 생계급여 수급 가구 · 임산부·영유아·아동·청년 포함 가구 · 월 최대 10만원",
           tags: [
             { text: "생계급여 수급가구", cls: "tag-green" },
             { text: "임산부·아동·청년", cls: "tag-blue" },
@@ -16738,7 +16595,7 @@
           ],
           amount:
             "자활근로 월 수당 약 600,000~1,200,000원 / 희망저축계좌: 월 10만원 적립 시 정부 30만원 매칭 → 3년 최대 <strong>1,440만원</strong>",
-          desc: `<strong>자활근로 참여 수당 (2026년 기준)</strong><br>
+          desc: `<strong>자활근로 참여 수당 (⏳ 2026 값, 2027 미공지)</strong><br>
     • 근로유지형: 일 29,940원 (5시간, 월 20일 기준 약 599,000원)<br>
     • 사회서비스형: 일 53,840원 (8시간, 약 1,077,000원)<br>
     • 시장진입형·인턴도우미형: 일 62,080원 (약 1,242,000원)<br><br>
@@ -16875,7 +16732,7 @@
           tags: [
             { text: "만 19~34세", cls: "tag-purple" },
             { text: "차상위 이하 30만원 매칭", cls: "tag-green" },
-            { text: "2026년 상반기 모집", cls: "tag-blue" },
+            { text: "⏳ 2026년 모집분", cls: "tag-blue" },
           ],
           target: [
             "만 19~34세 청년 (주민등록상 나이 기준)",
@@ -17009,9 +16866,9 @@
           icon: "🛒",
           iconBg: "rgba(168,85,247,0.18)",
           name: "그냥드림 (먹거리 기본보장)",
-          sub: "2026 전국 확대 · 신청·소득 기준 없이 즉시 먹거리·생필품 지원",
+          sub: "2026.5 전국 확대 · 신청·소득 기준 없이 즉시 먹거리·생필품 지원",
           tags: [
-            { text: "2026 전국확대", cls: "tag-purple" },
+            { text: "전국 확대", cls: "tag-purple" },
             { text: "무조건 지원", cls: "tag-green" },
             { text: "서류 불필요", cls: "tag-blue" },
           ],
@@ -17178,7 +17035,7 @@
             { text: "수급자 필수 개설", cls: "tag-blue" },
             { text: "행복지킴이통장: 전액보호", cls: "tag-green" },
             { text: "생계비계좌: 월250만원", cls: "tag-yellow" },
-            { text: "2026년 신설", cls: "tag-rose" },
+            { text: "2026.2 시행", cls: "tag-rose" },
           ],
           target: [
             "기초생활수급자, 기초연금·장애인연금·한부모급여 등 복지급여 수급자 (행복지킴이통장)",
@@ -17627,8 +17484,8 @@
           ],
           target: [
             "만 12세 이하 아동을 양육하는 가정 (맞벌이·한부모 등)",
-            "정부지원 소득기준: 기준 중위소득 250% 이하 (2026년 확대)",
-            "한부모·조손·장애·청소년부모 가구 등은 연 최대 1,080시간 지원 (2026년 기준)",
+            "정부지원 소득기준: 기준 중위소득 250% 이하 (현행 · 2027 고시 개정 예고 중)",
+            "한부모·조손·장애·청소년부모 가구 등은 연 최대 1,080시간 지원 (현행 · 2027 고시 개정 예고 중)",
           ],
           amount: `<strong>이용요금(시간당)</strong>: 시간제 기본형 12,790원 → <strong>13,430원</strong> · 종합형 16,620원 → <strong>17,450원</strong> · 영아 종일제 <strong>13,430원</strong> · 질병감염아동지원 <strong>16,110원</strong><br><strong>취학아동(6~12세) 정부 지원율</strong>: 중위 75% 이하 80% → <strong>85%</strong> · 75~120% 50% → <strong>60%</strong> · 120~150% 25% → <strong>30%</strong> · 150~250% 10% → <strong>15%</strong>`,
           desc: `<div style="border-left:4px solid #f97316;background:rgba(251,146,60,0.08);border-radius:6px;padding:10px 12px;margin:0 0 14px"><div style="font-size:11px;font-weight:800;color:#f97316;margin-bottom:6px">🆕 2027 NEW · 「2027년도 아이돌봄서비스 비용 및 지원가구 소득기준」 고시 개정안 행정예고(2026.11.30) · 의견 수렴 12월 21일까지</div><div style="font-size:12.5px">최종 확정 전 내용입니다. 확정되면 달라질 수 있습니다.</div></div>
@@ -17796,6 +17653,8 @@
           myCond.size === 0
             ? "조건을 선택하면 아래 카드에 해당 여부가 표시됩니다."
             : `선택한 조건 ${myCond.size}개 기준으로 해당 여부를 표시 중`;
+        const cc = document.getElementById("condCount");
+        if (cc) cc.textContent = myCond.size ? `${myCond.size}개 선택됨` : "선택 안 함";
       }
 
       function getEligStatus(s) {
@@ -17820,8 +17679,18 @@
         return `<span class="elig-badge ${item[1]}">${item[0]}</span>`;
       }
 
+      const CAT_GROUP = {
+        g_money: ["voucher", "telecom"],
+        g_life: ["housing", "discount"],
+        g_care: ["health", "edu"],
+        g_job: ["job", "cash", "food"],
+      };
+      let showAllCards = false;
+      const CARD_LIMIT = 8;
+
       function filterBenefit(cat, btn) {
         currentFilter = cat;
+        showAllCards = false;
         document
           .querySelectorAll(".bcat-btn")
           .forEach((b) => b.classList.remove("active"));
@@ -17835,7 +17704,9 @@
             ? SERVICES
             : cat === "new2027"
               ? SERVICES.filter((s) => s.new2027)
-              : SERVICES.filter((s) => s.cat === cat);
+              : CAT_GROUP[cat]
+                ? SERVICES.filter((s) => CAT_GROUP[cat].includes(s.cat))
+                : SERVICES.filter((s) => s.cat === cat);
         if (myCond.size > 0) {
           const order = { yes: 0, universal: 1, partial: 2, no: 3 };
           list = list
@@ -17843,26 +17714,38 @@
             .sort((a, b) => order[a.st] - order[b.st])
             .map((x) => x.s);
         }
+        const total = list.length;
+        const cut = cat === "all" && myCond.size === 0 && !showAllCards && total > CARD_LIMIT;
+        const shown = cut ? list.slice(0, CARD_LIMIT) : list;
         const container = document.getElementById("benefitCards");
-        container.innerHTML = list
+        const cards = shown
           .map((s) => {
             const st = getEligStatus(s);
             const eligClass = st !== "neutral" ? ` elig-${st}` : "";
+            const first = s.tags && s.tags[0];
+            const badge =
+              st !== "neutral"
+                ? eligBadgeHtml(st)
+                : first
+                  ? `<span class="svc-tag ${first.cls}">${first.text}</span>`
+                  : "";
+            const tagRow =
+              s.tags && s.tags.length
+                ? `<div class="svc-tagrow">${s.tags.map((t) => `<span class="svc-tag ${t.cls}">${t.text}</span>`).join("")}</div>`
+                : "";
             return `
-    <div class="svc-card${["appliance2026", "geunyangdrim", "edu_voucher"].includes(s.id) ? " new2026" : ""}${s.new2027 ? " new2027" : ""}${eligClass}" id="svc-${s.id}">
+    <div class="svc-card${s.new2027 ? " new2027" : ""}${eligClass}" id="svc-${s.id}">
       <div class="svc-header" onclick="toggleSvc('${s.id}')">
         <div class="svc-icon" style="background:${s.iconBg}">${s.icon}</div>
         <div class="svc-meta">
-          <div class="svc-name">${s.name}</div>
+          <div class="svc-name">${s.name}${s.new2027 ? ' <span class="svc-new">NEW</span>' : ""}</div>
           <div class="svc-sub">${s.sub}</div>
         </div>
-        <div class="svc-tags">
-          ${st !== "neutral" ? eligBadgeHtml(st) : ""}
-          ${s.tags.map((t) => `<span class="svc-tag ${t.cls}">${t.text}</span>`).join("")}
-        </div>
+        <div class="svc-tags">${badge}</div>
         <span class="svc-chevron">▾</span>
       </div>
       <div class="svc-body">
+        ${tagRow}
         <div class="svc-section">
           <div class="svc-section-title">지원 대상</div>
           <div class="eligibility-pills">
@@ -17897,6 +17780,12 @@
   `;
           })
           .join("");
+        container.innerHTML =
+          `<div class="list-count">${total}개 항목${cut ? ` 중 ${CARD_LIMIT}개 표시` : ""}</div>` +
+          cards +
+          (cut
+            ? `<button class="more-btn" onclick="showAllCards=true;renderBenefits(currentFilter)">나머지 ${total - CARD_LIMIT}개 더 보기 ▾</button>`
+            : "");
       }
 
       function toggleSvc(id) {
@@ -18478,7 +18367,7 @@
       const CP_DAYS = 21.7;
       const CP_FACTS = [
         ["항목", "확인된 내용", "출처"],
-        ["자활근로 2026 단가", "시장진입형 <strong>66,080원/일</strong>(단가 62,080+실비 4,000), 사회서비스형 <strong>57,840원/일</strong>, 근로유지형 <strong>33,940원/일</strong>(1일 5시간), 시간제(4시간) 35,040원/일. 시장진입·사회서비스형은 1일 8시간·주 5일", "정부24 자활근로, 부산시·자활센터 2026 인건비 지급 기준"],
+        ["자활근로 단가 (⏳ 2026 값, 2027 미공지)", "시장진입형 <strong>66,080원/일</strong>(단가 62,080+실비 4,000), 사회서비스형 <strong>57,840원/일</strong>, 근로유지형 <strong>33,940원/일</strong>(1일 5시간), 시간제(4시간) 35,040원/일. 시장진입·사회서비스형은 1일 8시간·주 5일", "정부24 자활근로, 부산시·자활센터 2026 인건비 지급 기준"],
         ["표준소득액(월)", "시장진입형 <strong>1,614,080원</strong> · 사회서비스형 <strong>1,399,840원</strong> · 근로유지형 <strong>778,440원</strong> (= 급여단가×26일). 사회보험 소득신고 등 월평균 소득 적용 시 활용", "부산시 2026 자활근로인건비 지급 기준"],
         ["참여 대상·의무", "조건부수급자(근로능력 있는 18~64세 생계급여 수급자)는 <strong>자활사업 참여가 조건</strong>, 일반수급자(근로능력 없는 생계급여 수급자·조건부과 제외)는 희망 시 시군구 판단으로 참여. 신청은 읍면동 주민센터(상시)", "정부24, 인천시·수원시 자활근로 안내"],
         ["참여 기간", "원칙 <strong>최대 60개월</strong>, 근로유지형은 연속 참여기간 제한 없음", "인천시 자활근로사업"],
